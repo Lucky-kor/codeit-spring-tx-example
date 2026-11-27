@@ -1,0 +1,2 @@
+// Gradle과 IDE에 표시되는 학습 프로젝트 이름입니다.
+rootProject.name = 'codeit-spring-tx-example'

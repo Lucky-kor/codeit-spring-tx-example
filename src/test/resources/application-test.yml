@@ -1,0 +1,12 @@
+# DB 설치 없이 회원/이체의 커밋과 롤백을 검증하는 설정입니다.
+# PostgreSQL의 격리 현상을 확인할 때는 별도의 postgres-test 프로필을 사용해 주세요.
+spring:
+  datasource:
+    url: jdbc:h2:mem:tx_examples;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false

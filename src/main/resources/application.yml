@@ -1,0 +1,7 @@
+spring:
+  profiles:
+    # 일반 실행은 기존 PostgreSQL 수업 환경을 사용합니다. 자동 테스트는 test 프로필을 지정합니다.
+    active: dev
+  jpa:
+    # 서비스 종료 뒤 영속성 컨텍스트가 유지되지 않도록 하여 트랜잭션 경계를 관찰하기 쉽게 설정했습니다.
+    open-in-view: false

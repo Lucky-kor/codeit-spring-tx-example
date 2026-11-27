@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1170" viewBox="0 0 1200 1170" role="img" aria-labelledby="title description">
+<title id="title">A. 내부 호출: 회원과 상태가 모두 롤백됩니다</title>
+<desc id="description">this 호출은 프록시를 다시 거치지 않으며, 새 트랜잭션이 시작되지 않습니다.</desc>
+<g font-family="Apple SD Gothic Neo, Noto Sans KR, sans-serif">
+<rect x="0" y="0" width="1200" height="1170" rx="0" fill="#FFFFFF" stroke="none"/>
+<text x="56" y="70" font-size="34" fill="#0F172A" font-weight="600">A. 내부 호출: 회원과 상태가 모두 롤백됩니다</text>
+<text x="56" y="111" font-size="22" fill="#475569" font-weight="400">this 호출은 프록시를 다시 거치지 않으며, 새 트랜잭션이 시작되지 않습니다.</text>
+<rect x="56" y="150" width="1088" height="118" rx="14" fill="#EFF6FF" stroke="#CBD5E1"/>
+<rect x="75" y="170" width="44" height="44" rx="22" fill="#2563EB" stroke="none"/>
+<text x="88" y="201" font-size="25" fill="#FFFFFF" font-weight="600">1</text>
+<text x="142" y="189" font-size="25" fill="#2563EB" font-weight="600">MemberService 프록시</text>
+<text x="142" y="226" font-size="22" fill="#334155" font-weight="400">회원 가입 트랜잭션 A를 시작합니다.</text>
+<path d="M600 271 L600 293 M594 286 L600 293 L606 286" fill="none" stroke="#94A3B8" stroke-width="2"/>
+<rect x="56" y="298" width="1088" height="118" rx="14" fill="#EFF6FF" stroke="#CBD5E1"/>
+<rect x="75" y="318" width="44" height="44" rx="22" fill="#2563EB" stroke="none"/>
+<text x="88" y="349" font-size="25" fill="#FFFFFF" font-weight="600">2</text>
+<text x="142" y="337" font-size="25" fill="#2563EB" font-weight="600">실제 MemberService</text>
+<text x="142" y="374" font-size="22" fill="#334155" font-weight="400">트랜잭션 A에서 회원을 저장합니다.</text>
+<path d="M600 419 L600 441 M594 434 L600 441 L606 434" fill="none" stroke="#94A3B8" stroke-width="2"/>
+<rect x="56" y="446" width="1088" height="118" rx="14" fill="#FFF7ED" stroke="#CBD5E1"/>
+<rect x="75" y="466" width="44" height="44" rx="22" fill="#C2410C" stroke="none"/>
+<text x="88" y="497" font-size="25" fill="#FFFFFF" font-weight="600">3</text>
+<text x="142" y="485" font-size="25" fill="#C2410C" font-weight="600">this.createMemberStatus(...)</text>
+<text x="142" y="522" font-size="22" fill="#334155" font-weight="400">같은 객체 내부 호출이므로 프록시를 다시 거치지 않습니다.</text>
+<text x="142" y="550" font-size="22" fill="#334155" font-weight="400">REQUIRES_NEW가 적용되지 않아 A를 그대로 사용합니다.</text>
+<path d="M600 567 L600 589 M594 582 L600 589 L606 582" fill="none" stroke="#94A3B8" stroke-width="2"/>
+<rect x="56" y="594" width="1088" height="118" rx="14" fill="#EFF6FF" stroke="#CBD5E1"/>
+<rect x="75" y="614" width="44" height="44" rx="22" fill="#2563EB" stroke="none"/>
+<text x="88" y="645" font-size="25" fill="#FFFFFF" font-weight="600">4</text>
+<text x="142" y="633" font-size="25" fill="#2563EB" font-weight="600">실제 MemberService</text>
+<text x="142" y="670" font-size="22" fill="#334155" font-weight="400">상태도 A에서 저장한 뒤 IllegalStateException이 발생합니다.</text>
+<path d="M600 715 L600 737 M594 730 L600 737 L606 730" fill="none" stroke="#94A3B8" stroke-width="2"/>
+<rect x="56" y="742" width="1088" height="118" rx="14" fill="#FEF2F2" stroke="#CBD5E1"/>
+<rect x="75" y="762" width="44" height="44" rx="22" fill="#B91C1C" stroke="none"/>
+<text x="88" y="793" font-size="25" fill="#FFFFFF" font-weight="600">5</text>
+<text x="142" y="781" font-size="25" fill="#B91C1C" font-weight="600">MemberService 프록시</text>
+<text x="142" y="818" font-size="22" fill="#334155" font-weight="400">예외가 이 프록시까지 전달되어 A 전체를 롤백합니다.</text>
+<path d="M600 863 L600 885 M594 878 L600 885 L606 878" fill="none" stroke="#94A3B8" stroke-width="2"/>
+<rect x="56" y="890" width="1088" height="118" rx="14" fill="#FEF2F2" stroke="#CBD5E1"/>
+<rect x="75" y="910" width="44" height="44" rx="22" fill="#B91C1C" stroke="none"/>
+<text x="88" y="941" font-size="25" fill="#FFFFFF" font-weight="600">6</text>
+<text x="142" y="929" font-size="25" fill="#B91C1C" font-weight="600">Controller</text>
+<text x="142" y="966" font-size="22" fill="#334155" font-weight="400">예외 응답인 HTTP 500을 반환합니다.</text>
+<rect x="56" y="1036" width="1088" height="106" rx="14" fill="#FEF2F2" stroke="none"/>
+<text x="78" y="1077" font-size="27" fill="#B91C1C" font-weight="600">결과: 회원과 상태가 모두 남지 않습니다.</text>
+<text x="78" y="1117" font-size="20" fill="#475569" font-weight="400">내부 호출로 A를 공유하고, 롤백 대상 예외가 외부 프록시까지 전달되는 흐름을 확인해 주세요.</text>
+</g></svg>
